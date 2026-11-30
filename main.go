@@ -42,8 +42,13 @@ func (s *SQLVet) reportError(format string, a ...any) {
 
 // Vet performs static analysis
 func (s *SQLVet) Vet() {
+	var tables map[string]schema.Table
+	if s.Schema != nil {
+		tables = s.Schema.Tables
+	}
+
 	queries, err := vet.CheckDir(
-		vet.NewContext(s.Schema.Tables),
+		vet.NewContext(tables),
 		s.ProjectRoot,
 		s.Cfg.BuildFlags,
 		s.Cfg.SqlFuncMatchers,
